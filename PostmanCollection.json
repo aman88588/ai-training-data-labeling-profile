@@ -1,0 +1,111 @@
+{
+    "info": {
+      "_postman_id": "c7a6d8f3-2e9b-4c0f-b3c4-9e5c8b123456",
+      "name": "MediaPipe Pose Backend API",
+      "description": "Postman collection for MediaPipe Pose Keypoint Extraction Backend",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "Extract Pose (Upload Image)",
+        "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+            "mode": "formdata",
+            "formdata": [
+              {
+                "key": "image",
+                "type": "file",
+                "src": ""
+              }
+            ]
+          },
+          "url": {
+            "raw": "http://localhost:5000/api/extract-pose",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "5000",
+            "path": ["api", "extract-pose"]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Get Pose by ID",
+        "request": {
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:5000/api/pose/{{poseId}}",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "5000",
+            "path": ["api", "pose", "{{poseId}}"]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Get All Poses",
+        "request": {
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:5000/api/poses",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "5000",
+            "path": ["api", "poses"]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Update Pose by ID",
+        "request": {
+          "method": "PUT",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"keypoints\": []\n}"
+          },
+          "url": {
+            "raw": "http://localhost:5000/api/pose/{{poseId}}",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "5000",
+            "path": ["api", "pose", "{{poseId}}"]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Delete Pose by ID",
+        "request": {
+          "method": "DELETE",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:5000/api/pose/{{poseId}}",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "5000",
+            "path": ["api", "pose", "{{poseId}}"]
+          }
+        },
+        "response": []
+      }
+    ],
+    "variable": [
+      {
+        "key": "poseId",
+        "value": ""
+      }
+    ]
+  }
+  
